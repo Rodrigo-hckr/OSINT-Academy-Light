@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<!-- Declaración del tipo de documento HTML5 -->
+<html lang="es">
+<!-- Inicio del documento HTML con idioma español -->
+<head>
+<!-- Sección de metadatos y configuración de la página -->
+<meta charset="UTF-8"/>
+<!-- Codificación de caracteres UTF-8 para soporte de caracteres especiales -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<!-- Configuración de viewport para diseño responsivo en dispositivos móviles -->
+<title>OSINT Academy — Light</title>
+<!-- Título de la página que aparece en la pestaña del navegador -->
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<!-- Preconexión a Google Fonts para mejorar el rendimiento de carga de fuentes -->
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@400;600;700&display=swap" rel="stylesheet"/>
+<!-- Enlace a las fuentes JetBrains Mono y Syne desde Google Fonts -->
+<link rel="stylesheet" href="css/styles.css"/>
+</head>
+<body>
+
+<!-- ══ PANTALLA DE LOGIN ══════════════════════════════════════════════════ -->
+<!-- Pantalla principal de inicio de sesión -->
+<div id="screen-login" class="screen active">
+  <!-- Tarjeta de login centrada -->
+  <div class="login-card">
+    <!-- Logo y título de la aplicación -->
+    <div class="login-logo">
+      <div class="login-icon">&gt;_</div> <!-- Icono del logo -->
+      <div class="login-title">OSINT Academy</div> <!-- Título principal -->
+      <div class="login-sub">Plataforma educativa · versión light</div> <!-- Subtítulo -->
+    </div>
+    <!-- Mensaje de error, oculto por defecto -->
+    <div id="login-error" class="login-error hidden"></div>
+    <!-- Campo de email -->
+    <div class="field">
+      <label>Email</label>
+      <input id="inp-email" type="email" placeholder="analyst@osint.dev" autocomplete="email" maxlength="100"/>
+    </div>
+    <!-- Campo de contraseña -->
+    <div class="field">
+      <label>Contraseña</label>
+      <input id="inp-pass" type="password" placeholder="••••••••" maxlength="50"/>
+    </div>
+    <!-- Botón de inicio de sesión -->
+    <button class="btn-login" onclick="doLogin()">Iniciar sesión →</button>
+    <!-- Cuentas de demo para testing -->
+    <div class="demo-accounts">
+      <div class="demo-title">// CUENTAS DE DEMO — clic para autocompletar</div>
+      <button class="demo-btn" onclick="fillDemo('admin@osint.dev','Admin123!')">admin@osint.dev · Admin123! · [ADMIN]</button>
+      <button class="demo-btn" onclick="fillDemo('student@osint.dev','Student1!')">student@osint.dev · Student1! · [STUDENT]</button>
+      <button class="demo-btn" onclick="fillDemo('guest@osint.dev','Guest123!')">guest@osint.dev · Guest123! · [GUEST]</button>
+    </div>
+    <!-- Nota sobre la implementación local -->
+    <div class="login-hint">Sin servidor · sin base de datos · 100% local</div>
+  </div>
+</div>
+
+<!-- ══ PANTALLA DE LA APLICACIÓN ════════════════════════════════════════════════════ -->
+<!-- Pantalla principal de la app después del login -->
+<div id="screen-app" class="screen">
+  <!-- Barra lateral con navegación y usuario -->
+  <aside class="sidebar">
+    <!-- Logo de la aplicación en la sidebar -->
+    <div class="sb-logo">
+      <div class="sb-icon">&gt;_</div> <!-- Icono del logo -->
+      <span style="font-size:13px;font-weight:700">OSINT Academy</span> <!-- Nombre de la app -->
+      <span class="sb-ver">LIGHT</span> <!-- Versión -->
+    </div>
+    <!-- Información del usuario actual -->
+    <div class="user-card">
+      <div class="user-av" id="sb-av">A</div> <!-- Avatar del usuario -->
+      <div>
+        <div class="user-name" id="sb-name">analyst</div> <!-- Nombre del usuario -->
+        <div class="user-rank" id="sb-rank">RECRUIT</div> <!-- Rango del usuario -->
+      </div>
+    </div>
+    <!-- Barra de progreso de XP -->
+    <div class="xp-row">
+      <div class="xp-bar"><div class="xp-fill" id="xp-fill" style="width:0%"></div></div> <!-- Barra de XP -->
+      <span class="xp-label" id="xp-label">0 XP</span> <!-- Etiqueta de XP -->
+    </div>
+    <!-- Etiqueta de navegación -->
+    <div class="sb-label">Navegación</div>
+    <!-- Elementos de navegación -->
+    <button class="nav-item active" onclick="showView('dashboard')" id="nav-dashboard">◈ Dashboard</button> <!-- Dashboard -->
+    <button class="nav-item" onclick="showView('quiz-select')" id="nav-quiz">◎ Quiz</button> <!-- Selección de quiz -->
+    <button class="nav-item" onclick="showView('lab')" id="nav-lab">◻ Laboratorio</button> <!-- Laboratorio -->
+    <button class="nav-item" onclick="showView('ranking')" id="nav-ranking">◆ Ranking</button> <!-- Ranking -->
+    <!-- Botón de cerrar sesión -->
+    <button class="btn-logout" onclick="doLogout()">← Cerrar sesión</button>
+  </aside>
+
+  <!-- Contenido principal de la aplicación -->
+  <main class="main-content">
+
+    <!-- DASHBOARD -->
+    <!-- Vista principal con estadísticas y módulos -->
+    <div class="view active" id="view-dashboard">
+      <div class="page-title" id="dash-title">Panel Principal</div> <!-- Título dinámico -->
+      <div class="page-sub" id="dash-sub">// osint_recon_framework :: RECRUIT</div> <!-- Subtítulo dinámico -->
+      <!-- Grid de estadísticas -->
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-lbl">XP Total</div><div class="stat-val acc" id="d-xp">0</div><div class="stat-sub">experiencia</div></div>
+        <div class="stat-card"><div class="stat-lbl">Módulos</div><div class="stat-val" id="d-mods">0/5</div><div class="stat-sub">completados</div></div>
+        <div class="stat-card"><div class="stat-lbl">Quiz score</div><div class="stat-val" id="d-score">—</div><div class="stat-sub">promedio</div></div>
+        <div class="stat-card"><div class="stat-lbl">Rango</div><div class="stat-val acc" id="d-rank">RECRUIT</div><div class="stat-sub">nivel actual</div></div>
+      </div>
+      <!-- Grid de módulos disponibles -->
+      <div class="modules-grid" id="modules-grid"></div>
+    </div>
+
+    <!-- QUIZ SELECT -->
+    <!-- Vista para seleccionar módulo de quiz -->
+    <div class="view" id="view-quiz-select">
+      <div class="page-title">Selecciona un módulo</div> <!-- Título -->
+      <div class="page-sub">// elige el módulo para el quiz</div> <!-- Subtítulo -->
+      <!-- Grid de módulos para quiz -->
+      <div class="modules-grid" id="quiz-select-grid"></div>
+    </div>
+
+    <!-- QUIZ -->
+    <!-- Vista del quiz interactivo -->
+    <div class="view" id="view-quiz">
+      <div class="quiz-wrap">
+        <!-- Cabecera del quiz con contador y temporizador -->
+        <div class="quiz-head">
+          <span class="quiz-counter" id="q-counter">Pregunta 1/5</span> <!-- Contador de preguntas -->
+          <span class="quiz-timer" id="q-timer">01:30</span> <!-- Temporizador -->
+        </div>
+        <!-- Barra de progreso del quiz -->
+        <div class="quiz-pbar"><div class="quiz-pfill" id="q-pfill" style="width:20%"></div></div>
+        <!-- Tarjeta de la pregunta -->
+        <div class="q-card">
+          <div class="q-tag" id="q-tag">CATEGORÍA</div> <!-- Etiqueta de categoría -->
+          <div class="q-text" id="q-text"></div> <!-- Texto de la pregunta -->
+          <pre class="q-code hidden" id="q-code"></pre> <!-- Código si hay -->
+          <!-- Opciones de respuesta -->
+          <div class="options" id="q-opts"></div>
+          <!-- Retroalimentación después de responder -->
+          <div class="feedback hidden" id="q-fb"></div>
+        </div>
+        <!-- Acciones del quiz -->
+        <div class="quiz-actions">
+          <span class="xp-gained" id="q-xp-gained"></span> <!-- XP ganado -->
+          <button class="btn-next" id="btn-next" onclick="nextQ()" disabled>Siguiente →</button> <!-- Botón siguiente -->
+        </div>
+      </div>
+    </div>
+
+    <!-- LAB -->
+    <!-- Vista del laboratorio interactivo -->
+    <div class="view" id="view-lab">
+      <div class="page-title">Laboratorio Interactivo</div> <!-- Título -->
+      <div class="page-sub">// simulador OSINT — entorno aislado sin tráfico real</div> <!-- Subtítulo -->
+      <div class="lab-grid">
+        <!-- Terminal simulada -->
+        <div class="terminal" onclick="document.getElementById('term-inp').focus()">
+          <!-- Barra de la terminal -->
+          <div class="term-bar">
+            <div class="term-dot" style="background:#ff5f57"></div> <!-- Botón cerrar -->
+            <div class="term-dot" style="background:#febc2e"></div> <!-- Botón minimizar -->
+            <div class="term-dot" style="background:#28c840"></div> <!-- Botón maximizar -->
+            <span class="term-title">osint-lab :: sandbox</span> <!-- Título de la terminal -->
+          </div>
+          <!-- Cuerpo de la terminal con output -->
+          <div class="term-body" id="term-body"></div>
+          <!-- Fila de input -->
+          <div class="term-input-row">
+            <span class="term-ps">analyst@osint-lab:~$</span> <!-- Prompt -->
+            <input class="term-input" id="term-inp" placeholder="escribe un comando..." autocomplete="off" spellcheck="false" maxlength="200" onkeydown="termKey(event)"/> <!-- Input de comandos -->
+          </div>
+        </div>
+        <!-- Sidebar lateral del lab -->
+        <div class="lab-side">
+          <!-- Objetivos del lab -->
+          <div class="side-card">
+            <div class="side-title">// OBJETIVOS</div>
+            <div class="obj-item"><div class="obj-check" id="obj-dork"></div><span>Construir un Google Dork</span></div>
+            <div class="obj-item"><div class="obj-check" id="obj-whois"></div><span>Realizar whois de dominio</span></div>
+            <div class="obj-item"><div class="obj-check" id="obj-dns"></div><span>Enumerar registros DNS</span></div>
+            <div class="obj-item"><div class="obj-check" id="obj-shodan"></div><span>Consultar Shodan (sim.)</span></div>
+            <div class="obj-item"><div class="obj-check" id="obj-meta"></div><span>Extraer metadatos EXIF</span></div>
+          </div>
+          <!-- Herramientas disponibles -->
+          <div class="side-card">
+            <div class="side-title">// HERRAMIENTAS</div>
+            <div class="tags">
+              <span class="tag">requests</span><span class="tag">BeautifulSoup</span>
+              <span class="tag">shodan</span><span class="tag">dnspython</span>
+              <span class="tag">python-whois</span><span class="tag">exifread</span>
+            </div>
+          </div>
+          <!-- Notas de OPSEC -->
+          <div class="side-card">
+            <div class="side-title">// OPSEC</div>
+            <p style="font-size:11px;color:var(--txt2);line-height:1.6">Usa VPN y VMs aisladas en investigaciones reales. Verifica el marco legal de tu jurisdicción.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RANKING -->
+    <!-- Vista de ranking de usuarios -->
+    <div class="view" id="view-ranking">
+      <div class="page-title">Ranking de sesión</div> <!-- Título -->
+      <div class="page-sub">// clasificación por XP acumulado</div> <!-- Subtítulo -->
+      <!-- Tabla de ranking -->
+      <div style="background:var(--bg2);border:0.5px solid var(--bdr);border-radius:var(--rl);overflow:hidden">
+        <table class="rank-table">
+          <thead><tr><th>#</th><th>Operador</th><th>Rol</th><th>XP</th></tr></thead> <!-- Cabeceras -->
+          <tbody id="rank-tbody"></tbody> <!-- Cuerpo dinámico -->
+        </table>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
+
+

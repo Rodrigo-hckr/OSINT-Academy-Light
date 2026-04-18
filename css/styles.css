@@ -1,0 +1,281 @@
+/* ══ VARIABLES CSS ══════════════════════════════════════════════════ */
+/* Definición de variables CSS personalizadas para colores, fuentes y medidas */
+:root {
+  --bg:    #0b0c10; /* Color de fondo principal */
+  --bg2:   #111318; /* Color de fondo secundario */
+  --bg3:   #1a1d24; /* Color de fondo terciario */
+  --bdr:   rgba(255,255,255,0.08); /* Color de borde sutil */
+  --bdr2:  rgba(255,255,255,0.15); /* Color de borde más visible */
+  --acc:   #00ff88; /* Color de acento principal (verde) */
+  --acc2:  rgba(0,255,136,0.12); /* Color de acento con transparencia */
+  --txt:   #e8e8e8; /* Color de texto principal */
+  --txt2:  #9a9a9a; /* Color de texto secundario */
+  --txt3:  #4a4a4a; /* Color de texto terciario */
+  --red:   #ef4444; /* Color rojo para errores */
+  --amber: #f59e0b; /* Color ámbar para advertencias */
+  --blue:  #3b82f6; /* Color azul para información */
+  --mono:  'JetBrains Mono', monospace; /* Fuente monoespaciada */
+  --sans:  'Syne', sans-serif; /* Fuente sans-serif */
+  --r:     8px; /* Radio de borde pequeño */
+  --rl:    14px; /* Radio de borde grande */
+}
+
+/* ══ RESET Y BASE ══════════════════════════════════════════════════ */
+/* Reset de estilos por defecto y configuración base */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0} /* Reset de box-sizing, márgenes y padding */
+html{font-size:16px} /* Tamaño de fuente base */
+body{font-family:var(--sans);background:var(--bg);color:var(--txt);line-height:1.6;-webkit-font-smoothing:antialiased} /* Estilos base del body */
+button{cursor:pointer;font-family:inherit;border:none;background:none} /* Estilos base para botones */
+input{font-family:inherit} /* Estilos base para inputs */
+::-webkit-scrollbar{width:4px} /* Ancho del scrollbar */
+::-webkit-scrollbar-thumb{background:var(--bdr2);border-radius:2px} /* Estilo del thumb del scrollbar */
+
+/* ══ UTILIDADES ══════════════════════════════════════════════════ */
+/* Clases de utilidad para ocultar elementos y estilos comunes */
+.hidden{display:none!important} /* Clase para ocultar elementos */
+.mono{font-family:var(--mono)} /* Clase para fuente monoespaciada */
+.acc{color:var(--acc)} /* Clase para color de acento */
+
+/* ══ PANTALLAS ══════════════════════════════════════════════════ */
+/* Estilos para las pantallas principales de la aplicación */
+.screen{display:none;min-height:100vh} /* Clase base para pantallas, ocultas por defecto */
+.screen.active{display:flex} /* Pantalla activa se muestra como flexbox */
+
+/* ══ PANTALLA DE LOGIN ══════════════════════════════════════════════════ */
+/* Estilos específicos para la pantalla de inicio de sesión */
+#screen-login{align-items:center;justify-content:center;padding:1rem} /* Layout centrado para login */
+.login-card{
+  width:100%;max-width:380px; /* Ancho máximo de la tarjeta de login */
+  background:var(--bg2);border:0.5px solid var(--bdr2); /* Fondo y borde */
+  border-radius:var(--rl);padding:2rem; /* Bordes redondeados y padding */
+}
+.login-logo{
+  display:flex;align-items:center;justify-content:center; /* Centrado del logo */
+  flex-direction:column;gap:0.5rem;margin-bottom:1.75rem;text-align:center; /* Layout vertical */
+}
+.login-icon{
+  width:48px;height:48px;background:var(--acc2);border:0.5px solid var(--acc); /* Icono con fondo de acento */
+  border-radius:10px;display:flex;align-items:center;justify-content:center; /* Centrado del icono */
+  font-family:var(--mono);font-size:18px;color:var(--acc);margin-bottom:0.25rem; /* Estilo del texto del icono */
+}
+.login-title{font-size:20px;font-weight:700;color:var(--txt)} /* Título de login */
+.login-sub{font-size:11px;color:var(--txt2);font-family:var(--mono)} /* Subtítulo de login */
+.field{display:flex;flex-direction:column;gap:0.375rem;margin-bottom:1rem} /* Campo de formulario */
+.field label{font-size:11px;color:var(--txt2);font-family:var(--mono)} /* Etiqueta del campo */
+.field input{
+  width:100%;background:var(--bg3);border:0.5px solid var(--bdr2); /* Estilo del input */
+  border-radius:var(--r);color:var(--txt);padding:0.5rem 0.75rem; /* Padding y colores */
+  font-size:0.875rem;outline:none;transition:border-color .15s; /* Transición en foco */
+}
+.field input:focus{border-color:var(--acc)} /* Borde de acento en foco */
+.btn-login{
+  width:100%;padding:0.625rem;background:var(--acc);color:#000; /* Botón de login */
+  border-radius:var(--r);font-family:var(--mono);font-size:13px; /* Estilos de fuente */
+  font-weight:700;margin-top:0.5rem;transition:opacity .15s; /* Transición de opacidad */
+}
+.btn-login:hover{opacity:.85} /* Opacidad en hover */
+.login-hint{text-align:center;font-size:10px;color:var(--txt3);font-family:var(--mono);margin-top:1.25rem} /* Texto de pista */
+.login-error{
+  font-size:12px;color:var(--red);font-family:var(--mono); /* Mensaje de error */
+  padding:.5rem .75rem;background:rgba(239,68,68,.08); /* Fondo con transparencia */
+  border:0.5px solid rgba(239,68,68,.3);border-radius:var(--r);margin-bottom:.75rem; /* Borde y margen */
+}
+.demo-accounts{margin-top:1rem;padding:.75rem;background:var(--bg3);border-radius:var(--r);border:0.5px solid var(--bdr)} /* Contenedor de cuentas demo */
+.demo-title{font-size:10px;color:var(--txt3);font-family:var(--mono);margin-bottom:.5rem;letter-spacing:.05em} /* Título de demo */
+.demo-btn{
+  display:block;width:100%;text-align:left;padding:.375rem .5rem; /* Botón de demo */
+  border-radius:6px;font-size:11px;font-family:var(--mono);color:var(--txt2); /* Estilos de fuente */
+  transition:background .12s;margin-bottom:2px; /* Transición y margen */
+}
+.demo-btn:hover{background:var(--bg2);color:var(--acc)} /* Hover para botones demo */
+
+/* ══ LAYOUT DE LA APLICACIÓN ══════════════════════════════════════════════ */
+/* Estilos para el layout principal de la app, incluyendo sidebar y contenido */
+#screen-app{flex-direction:row} /* Layout horizontal para la app */
+.sidebar{
+  width:220px;min-height:100vh;background:var(--bg2); /* Ancho y altura de la sidebar */
+  border-right:0.5px solid var(--bdr); /* Borde derecho */
+  display:flex;flex-direction:column;padding:1rem;gap:.75rem; /* Layout vertical con padding */
+  position:sticky;top:0;height:100vh;overflow-y:auto;flex-shrink:0; /* Posición sticky y scroll */
+}
+.sb-logo{display:flex;align-items:center;gap:8px;padding-bottom:.875rem;border-bottom:0.5px solid var(--bdr)} /* Logo de la sidebar */
+.sb-icon{
+  width:28px;height:28px;background:var(--acc2);border:0.5px solid var(--acc); /* Icono del logo */
+  border-radius:6px;display:flex;align-items:center;justify-content:center; /* Centrado */
+  font-family:var(--mono);font-size:12px;color:var(--acc);flex-shrink:0; /* Estilo del texto */
+}
+.sb-name{font-size:13px;font-weight:700} /* Nombre en el logo */
+.sb-ver{font-size:9px;font-family:var(--mono);color:var(--acc);background:var(--acc2);padding:2px 5px;border-radius:3px;margin-left:auto} /* Versión */
+.user-card{
+  display:flex;align-items:center;gap:8px;padding:.625rem; /* Tarjeta de usuario */
+  background:var(--bg3);border-radius:var(--r);border:0.5px solid var(--bdr); /* Fondo y borde */
+}
+.user-av{
+  width:32px;height:32px;background:var(--acc2);border:0.5px solid var(--acc); /* Avatar del usuario */
+  border-radius:50%;display:flex;align-items:center;justify-content:center; /* Circular */
+  font-size:12px;font-weight:700;color:var(--acc);flex-shrink:0; /* Inicial del usuario */
+}
+.user-name{font-size:12px;font-weight:600} /* Nombre del usuario */
+.user-rank{font-size:9px;font-family:var(--mono);color:var(--acc);letter-spacing:.05em} /* Rango del usuario */
+.xp-row{display:flex;align-items:center;gap:8px} /* Fila de XP */
+.xp-bar{flex:1;height:4px;background:var(--bdr2);border-radius:2px;overflow:hidden} /* Barra de progreso XP */
+.xp-fill{height:100%;background:var(--acc);border-radius:2px;transition:width .6s ease} /* Relleno de la barra */
+.xp-label{font-size:9px;font-family:var(--mono);color:var(--acc);white-space:nowrap} /* Etiqueta de XP */
+.sb-label{font-size:9px;font-family:var(--mono);color:var(--txt3);letter-spacing:.07em;text-transform:uppercase;padding:0 6px} /* Etiqueta de sección */
+.nav-item{
+  display:flex;align-items:center;gap:8px;padding:7px 8px; /* Elemento de navegación */
+  border-radius:var(--r);font-size:12px;font-family:var(--mono);color:var(--txt2); /* Estilos de fuente */
+  transition:background .12s,color .12s;width:100%;text-align:left; /* Transiciones */
+}
+.nav-item:hover{background:var(--bg3);color:var(--txt)} /* Hover */
+.nav-item.active{background:var(--acc2);color:var(--acc)} /* Activo */
+.nav-badge{margin-left:auto;font-size:9px;color:var(--txt3)} /* Badge en nav */
+.btn-logout{
+  margin-top:auto;padding:7px 8px;border-radius:var(--r); /* Botón de logout */
+  font-size:11px;font-family:var(--mono);color:var(--txt3);text-align:left; /* Estilos */
+  border:0.5px solid var(--bdr);transition:color .12s,border-color .12s; /* Transición */
+}
+.btn-logout:hover{color:var(--red);border-color:var(--red)} /* Hover rojo */
+.main-content{flex:1;padding:1.5rem;overflow-y:auto;min-height:100vh} /* Contenido principal */
+
+/* ══ VISTAS ══════════════════════════════════════════════════ */
+/* Estilos para las diferentes vistas o páginas de la aplicación */
+.view{display:none} /* Vista oculta por defecto */
+.view.active{display:block} /* Vista activa se muestra */
+.page-title{font-size:20px;font-weight:700;letter-spacing:-.02em;margin-bottom:2px} /* Título de página */
+.page-sub{font-size:11px;font-family:var(--mono);color:var(--txt3);margin-bottom:1.5rem} /* Subtítulo de página */
+
+/* Estadísticas en grid */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:1.5rem} /* Grid de estadísticas */
+.stat-card{background:var(--bg2);border:0.5px solid var(--bdr);border-radius:var(--rl);padding:1rem 1.25rem} /* Tarjeta de estadística */
+.stat-lbl{font-size:9px;font-family:var(--mono);color:var(--txt2);text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px} /* Etiqueta de stat */
+.stat-val{font-size:26px;font-weight:700;letter-spacing:-.03em} /* Valor de stat */
+.stat-sub{font-size:10px;color:var(--txt3);font-family:var(--mono)} /* Subtexto de stat */
+
+/* Módulos en grid */
+.modules-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px} /* Grid de módulos */
+.mod-card{
+  background:var(--bg2);border:0.5px solid var(--bdr);border-radius:var(--rl); /* Tarjeta de módulo */
+  padding:1.25rem;transition:border-color .15s,transform .1s;cursor:pointer; /* Transiciones y cursor */
+}
+.mod-card:hover{border-color:var(--bdr2);transform:translateY(-1px)} /* Hover */
+.mod-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:.625rem} /* Cabecera del módulo */
+.mod-slug{font-size:9px;font-family:var(--mono);color:var(--txt3)} /* Slug del módulo */
+.mod-badge{font-size:9px;font-family:var(--mono);font-weight:700;padding:2px 7px;border-radius:4px;letter-spacing:.04em} /* Badge de estado */
+.badge-done{background:rgba(0,201,110,.12);color:#00c96e} /* Badge completado */
+.badge-prog{background:rgba(245,158,11,.12);color:var(--amber)} /* Badge en progreso */
+.badge-avail{background:rgba(59,130,246,.12);color:var(--blue)} /* Badge disponible */
+.mod-name{font-size:13px;font-weight:600;margin-bottom:.375rem} /* Nombre del módulo */
+.mod-desc{font-size:11px;color:var(--txt2);line-height:1.5;margin-bottom:.75rem} /* Descripción */
+.mod-foot{display:flex;align-items:center;justify-content:space-between;margin-bottom:.625rem} /* Pie del módulo */
+.mod-diff{font-size:9px;font-family:var(--mono);color:var(--txt3)} /* Dificultad */
+.mod-xp{font-size:9px;font-family:var(--mono);color:var(--acc)} /* XP del módulo */
+.prog-bar{height:3px;background:var(--bdr);border-radius:2px;overflow:hidden;margin-bottom:.75rem} /* Barra de progreso */
+.prog-fill{height:100%;background:var(--acc);border-radius:2px;transition:width .6s} /* Relleno de progreso */
+.mod-actions{display:flex;gap:8px} /* Acciones del módulo */
+.btn-quiz,.btn-lab{
+  flex:1;padding:6px;border-radius:var(--r);font-size:10px; /* Botones de quiz y lab */
+  font-family:var(--mono);font-weight:700;border:0.5px solid;transition:opacity .12s; /* Estilos */
+}
+.btn-quiz{background:var(--acc2);border-color:var(--acc);color:var(--acc)} /* Botón quiz */
+.btn-lab{background:var(--bg3);border-color:var(--bdr2);color:var(--txt2)} /* Botón lab */
+.btn-quiz:hover,.btn-lab:hover{opacity:.8} /* Hover */
+
+/* ══ QUIZ ═══════════════════════════════════════════════════ */
+/* Estilos para la interfaz del quiz */
+.quiz-wrap{max-width:640px;margin:0 auto} /* Contenedor del quiz centrado */
+.quiz-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:.75rem} /* Cabecera del quiz */
+.quiz-counter{font-size:11px;font-family:var(--mono);color:var(--txt2)} /* Contador de preguntas */
+.quiz-timer{font-size:13px;font-family:var(--mono);font-weight:500;background:var(--bg3);padding:3px 10px;border-radius:6px} /* Temporizador */
+.quiz-timer.warn{color:var(--red);background:rgba(239,68,68,.1)} /* Temporizador en advertencia */
+.quiz-pbar{height:3px;background:var(--bdr);border-radius:2px;overflow:hidden;margin-bottom:1.25rem} /* Barra de progreso */
+.quiz-pfill{height:100%;background:var(--acc);border-radius:2px;transition:width .3s} /* Relleno de progreso */
+.q-card{background:var(--bg2);border:0.5px solid var(--bdr);border-radius:var(--rl);padding:1.5rem;margin-bottom:.875rem} /* Tarjeta de pregunta */
+.q-tag{font-size:9px;font-family:var(--mono);color:var(--txt3);letter-spacing:.05em;text-transform:uppercase;margin-bottom:.625rem} /* Etiqueta de categoría */
+.q-text{font-size:14px;color:var(--txt);line-height:1.65;margin-bottom:1rem} /* Texto de la pregunta */
+.q-code{background:#0d0d1a;border-radius:var(--r);padding:1rem;font-family:var(--mono);font-size:11px;color:#e2e8f0;line-height:1.7;overflow-x:auto;margin-bottom:1rem;white-space:pre} /* Código en la pregunta */
+.options{display:flex;flex-direction:column;gap:7px} /* Opciones de respuesta */
+.opt{
+  display:flex;align-items:center;gap:10px;padding:9px 12px; /* Opción individual */
+  border-radius:var(--r);border:0.5px solid var(--bdr);background:var(--bg3); /* Estilos */
+  text-align:left;transition:border-color .12s,background .12s;width:100%; /* Transiciones */
+}
+.opt:hover:not(:disabled){border-color:var(--bdr2);background:var(--bg2)} /* Hover */
+.opt:disabled{cursor:default} /* Deshabilitado */
+.opt.correct{border-color:var(--acc)!important;background:var(--acc2)!important} /* Correcta */
+.opt.wrong{border-color:var(--red)!important;background:rgba(239,68,68,.08)!important} /* Incorrecta */
+.opt-letter{
+  width:22px;height:22px;border-radius:5px;border:0.5px solid var(--bdr2); /* Letra de opción */
+  display:flex;align-items:center;justify-content:center; /* Centrado */
+  font-size:9px;font-weight:700;font-family:var(--mono);color:var(--txt2);flex-shrink:0; /* Estilo */
+}
+.opt.correct .opt-letter{background:var(--acc);border-color:var(--acc);color:#000} /* Letra correcta */
+.opt.wrong   .opt-letter{background:var(--red);border-color:var(--red);color:#fff} /* Letra incorrecta */
+.opt-text{font-size:12px;color:var(--txt);line-height:1.4} /* Texto de opción */
+.feedback{border-radius:var(--r);padding:.875rem 1rem;margin-top:.75rem;font-size:12px;line-height:1.5} /* Retroalimentación */
+.feedback strong{display:block;font-size:13px;margin-bottom:3px} /* Título de feedback */
+.feedback.ok{background:var(--acc2);border:0.5px solid var(--acc);color:var(--acc)} /* Feedback correcto */
+.feedback.ok p{color:var(--txt2)} /* Texto en feedback correcto */
+.feedback.err{background:rgba(239,68,68,.08);border:0.5px solid var(--red);color:var(--red)} /* Feedback incorrecto */
+.feedback.err p{color:var(--txt2)} /* Texto en feedback incorrecto */
+.quiz-actions{display:flex;align-items:center;justify-content:space-between} /* Acciones del quiz */
+.xp-gained{font-size:11px;font-family:var(--mono);color:var(--acc);font-weight:500} /* XP ganado */
+.btn-next{
+  padding:7px 18px;background:var(--acc);color:#000;border-radius:var(--r); /* Botón siguiente */
+  font-family:var(--mono);font-size:12px;font-weight:700;transition:opacity .12s; /* Estilos */
+}
+.btn-next:disabled{opacity:.3;cursor:default} /* Deshabilitado */
+.btn-next:hover:not(:disabled){opacity:.85} /* Hover */
+.finished{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;min-height:60vh;font-family:var(--mono);text-align:center} /* Pantalla de finalizado */
+.finished-icon{font-size:48px;color:var(--acc)} /* Icono de finalizado */
+.finished-xp{font-size:28px;font-weight:700;color:var(--acc)} /* XP total ganado */
+
+/* ══ LAB ════════════════════════════════════════════════════ */
+/* Estilos para el laboratorio interactivo */
+.lab-grid{display:grid;grid-template-columns:1fr 250px;gap:1rem;height:calc(100vh - 7rem)} /* Grid del lab */
+.terminal{background:#0d0d1a;border-radius:var(--rl);display:flex;flex-direction:column;overflow:hidden;border:0.5px solid rgba(0,255,136,.12)} /* Terminal */
+.term-bar{background:#1a1a2e;padding:7px 10px;display:flex;align-items:center;gap:6px;flex-shrink:0} /* Barra de terminal */
+.term-dot{width:9px;height:9px;border-radius:50%} /* Puntos de control */
+.term-title{font-size:10px;font-family:var(--mono);color:#4a5568;margin-left:4px} /* Título de terminal */
+.term-body{flex:1;padding:.875rem;font-family:var(--mono);font-size:11px;color:#e2e8f0;line-height:1.75;overflow-y:auto;min-height:0} /* Cuerpo de terminal */
+.tl{margin-bottom:1px;word-break:break-all} /* Línea de terminal */
+.tl.prompt{color:#e2e8f0} /* Prompt */
+.tl.out{color:#64748b} /* Output */
+.tl.ok{color:var(--acc)} /* OK */
+.tl.err{color:var(--red)} /* Error */
+.tl.info{color:var(--blue)} /* Info */
+.tl.hi{color:#a78bfa} /* Highlight */
+.term-input-row{display:flex;align-items:center;gap:7px;padding:7px .875rem;border-top:0.5px solid #1e2a45;flex-shrink:0} /* Fila de input */
+.term-ps{color:var(--acc);font-family:var(--mono);font-size:11px;white-space:nowrap} /* Prompt symbol */
+.term-input{flex:1;background:transparent;border:none;outline:none;font-family:var(--mono);font-size:11px;color:#e2e8f0;caret-color:var(--acc)} /* Input de terminal */
+.lab-side{display:flex;flex-direction:column;gap:10px;overflow-y:auto} /* Sidebar del lab */
+.side-card{background:var(--bg2);border:0.5px solid var(--bdr);border-radius:var(--rl);padding:.875rem} /* Tarjeta lateral */
+.side-title{font-size:10px;font-family:var(--mono);color:var(--txt3);margin-bottom:.625rem} /* Título lateral */
+.obj-item{display:flex;align-items:flex-start;gap:7px;margin-bottom:6px;font-size:11px;color:var(--txt2)} /* Item de objetivo */
+.obj-check{width:15px;height:15px;border-radius:3px;border:0.5px solid var(--bdr2);display:flex;align-items:center;justify-content:center;font-size:9px;flex-shrink:0;margin-top:1px} /* Checkbox de objetivo */
+.obj-check.done{background:var(--acc);border-color:var(--acc);color:#000} /* Completado */
+.tags{display:flex;flex-wrap:wrap;gap:4px} /* Tags */
+.tag{font-size:9px;font-family:var(--mono);background:#1a1a2e;color:#7c8cff;padding:2px 6px;border-radius:3px} /* Tag individual */
+
+/* ══ RANKING ════════════════════════════════════════════════ */
+/* Estilos para la tabla de ranking */
+.rank-table{width:100%;border-collapse:collapse} /* Tabla de ranking */
+.rank-table th{text-align:left;padding:.5rem .875rem;font-size:9px;font-family:var(--mono);color:var(--txt3);letter-spacing:.05em;text-transform:uppercase;border-bottom:0.5px solid var(--bdr)} /* Cabeceras */
+.rank-table td{padding:.5rem .875rem;font-size:12px;border-bottom:0.5px solid var(--bdr)} /* Celdas */
+.rank-table tr:last-child td{border-bottom:none} /* Última fila sin borde */
+.rank-table tr.me td{background:var(--acc2)} /* Fila del usuario */
+.rk{font-family:var(--mono);font-weight:700} /* Rango */
+.rk.r1{color:var(--amber)} /* Oro */
+.rk.r2{color:#94a3b8} /* Plata */
+.rk.r3{color:#cd7c3e} /* Bronce */
+.rxp{font-family:var(--mono);color:var(--acc);font-weight:500} /* XP en ranking */
+
+/* ══ RESPONSIVE ═════════════════════════════════════════════ */
+/* Estilos para dispositivos móviles y pantallas pequeñas */
+@media(max-width:768px){
+  .sidebar{display:none} /* Ocultar sidebar en móvil */
+  .stats-grid{grid-template-columns:repeat(2,1fr)} /* Grid de stats en 2 columnas */
+  .modules-grid{grid-template-columns:1fr} /* Módulos en 1 columna */
+  .lab-grid{grid-template-columns:1fr} /* Lab en 1 columna */
+  .lab-side{display:none} /* Ocultar sidebar del lab */
+}
